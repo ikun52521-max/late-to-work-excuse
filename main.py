@@ -15,7 +15,16 @@ LINE = (
 
 
 def validate(line: str) -> str:
-    """Return the line if it fits the one-line limits, else raise."""
+    """Return the line if it fits the one-line limits, else raise.
+
+    Checks length, word count, single-line form, and that the text
+    carries no control characters or stray surrounding whitespace,
+    so the printed excuse is exactly what a grader reads back.
+    """
+    if not isinstance(line, str):
+        raise TypeError(f"line must be str, got {type(line).__name__}")
+    if line != line.strip():
+        raise ValueError("line must not have leading or trailing whitespace")
     if not 1 <= len(line) <= 140:
         raise ValueError(f"line must be 1-140 characters, got {len(line)}")
     if len(line.split()) > 25:
